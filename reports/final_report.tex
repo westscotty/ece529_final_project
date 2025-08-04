@@ -890,8 +890,22 @@ The results for these 50 Monte Carlo seeds are shown in Figures \ref{fig:mc_stc_
     \label{fig:mc_lk_rec}
 \end{figure}
 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{mc_images/mc_stc_corners.png}
+    \caption{Number of detected corners between NumPy and OpenCV.goodFeaturesToTrack Shi-Tomasi corners.}
+    \label{fig:mc_stc_corners}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{mc_images/mc_lk_good_corners.png}
+    \caption{Number of good corners that persisted in each frame.}
+    \label{fig:mc_lk_corners}
+\end{figure}
+
 \section{Discussion}
-Through basic evaluation of the algorithms developed in NumPy in this project and the optimized OpenCV implementation, they have good performance matching overall for 50 Monte Carlo seeds. Both are detecting good corners with good precision and recall scores between the corners detected and corners persisting through the optical flow calculations. Overall, the NumPy KLT algorithm works as intended and with more studies focused on optimization, the results would prove to more closely match the OpenCV algorithms.
+Through basic evaluation of the algorithms developed in NumPy in this project and the optimized OpenCV implementation, they have good performance matching overall for 50 Monte Carlo seeds. Both are detecting good corners with good precision and recall scores between the corners detected and corners persisting through the optical flow calculations. Overall, the NumPy KLT algorithm works as intended and with more studies focused on optimization, the results would prove to more closely match the OpenCV algorithms. It does appear looking at the plots from the analysis done, the NumPy algorithm detects more corners on average, but yields similar performance. This tells me that it is not optimally selecting corners, or in many cases over sampling corners that shouldn't have been.
 
 The key players determined in the analysis of the Shi-Tomasi corner detection algorithm are three-fold, being the number of allowable corners detected, and the sensitivty threshold used with the eigavalue calculations, and the gaussin sigma value used in the low pass filter. Mixing in the other variables will shift the results around, but not to the same degree as these two variables. A much more in depth study should be conducted to determine at what combinations of these variables caused the algorithm to not perform.
 
@@ -987,6 +1001,7 @@ Additional work would be on the analysis side of this project, doing a correlati
     \item \textbf{2024-12-04}: Also updated time-keeping sheet
     \item \textbf{2024-12-06}: Wrote report, adding images, plots, theory, code snippets, and explanations about code and my implementations of it (9.5 hours)
     \item \textbf{2024-12-07}: Finalized report with update images, and added more theory related to the low pass filters used in the corner detection algorithm (6.5 hours)
+    \item \textbf{2024-12-08}: Update images again, after running more extensive analysis. (1.25 hours)
 \end{itemize}
 \bigskip
 

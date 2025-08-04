@@ -1,0 +1,1 @@
+ffmpeg -i blue_angels_formation_crap_format.mp4 -vcodec libx264 -acodec aac blue_angels_formation_good_format.mp4
